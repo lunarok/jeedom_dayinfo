@@ -352,7 +352,7 @@ class dayinfo extends eqLogic {
           } else {
             $departement = geotravCmd::byEqLogicIdAndLogicalId($this->getConfiguration('geoloc'),'location:department')->execCmd();
           }
-            if (strpos($departement,'97') == true) {
+            if (strpos((string) $departement, '97') === 0) {
                 log::add('dayinfo', 'error', 'Calendrier des DOM TOM non pris en charge');
                 return;
             }
@@ -366,6 +366,10 @@ class dayinfo extends eqLogic {
                 }
             }
             fclose($devResult);
+            if (!isset($calendarid)) {
+                log::add('dayinfo', 'error', 'Département inconnu : ' . $departement);
+                return;
+            }
         } else {
             $calendarid = $country;
         }
